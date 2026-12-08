@@ -48,3 +48,46 @@ test("find a number input", async ({ page }) => {
 
   await expect(page.getByRole("spinbutton")).toBeVisible();
 });
+
+test("Check delete button is visible ", async ({ page }) => {
+  await page.goto("https://the-internet.herokuapp.com/add_remove_elements/");
+
+  await page.getByRole("button", {name: 'Add Element'}).click();
+
+  await expect(page.getByRole('button', {name: 'Delete'})).toBeVisible();
+
+
+});
+
+test('Dropdowns', async ({page})=>{
+  await page.goto('https://the-internet.herokuapp.com/dropdown');
+
+  await page.locator('#dropdown').selectOption('1');
+
+  await expect(page.locator('#dropdown')).toHaveValue('1');
+})
+
+test('Dropdowns with label', async ({page})=>{
+  await page.goto('https://the-internet.herokuapp.com/dropdown');
+
+await page.locator('#dropdown').selectOption({ label: 'Option 1' });
+
+  await expect(page.locator('#dropdown')).toHaveValue('1');
+})
+
+
+test.only('verify a new browser tab', async ({ page, context }) => {
+
+    await page.goto('https://the-internet.herokuapp.com/windows');
+
+    const newPagePromise = context.waitForEvent('page');
+
+    await page.getByRole('link', { name: 'Click Here' }).click();
+
+    const newPage = await newPagePromise;
+
+    await expect(
+        newPage.getByRole('heading', { name: 'New Window' })
+    ).toBeVisible();
+
+});
